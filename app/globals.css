@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
+
+  --color-navy: #0b1b3a;
+  --color-navy-deep: #061330;
+  --color-green: #0b4a24;
+  --color-green-deep: #07361a;
+  --color-gold: #d9a12b;
+  --color-gold-light: #f2c14e;
+  --color-ink: #1f2937;
+
+  --text-small: clamp(0.875rem, 0.85rem + 0.15vw, 1.125rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  --text-nav: clamp(0.95rem, 0.9rem + 0.2vw, 1.125rem);
+  --text-menu: clamp(0.95rem, 0.75rem + 0.32vw, 1.4rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 3.25rem);
+  --text-h1: clamp(2.75rem, 1.6rem + 3.6vw, 6rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-roboto);
+  --font-display: var(--font-dm-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* Mobile 76px, laptop 82-92px, 1920 104px, 2560 120px */
+    --header-height: clamp(76px, 3.5rem + 2.5vw, 124px);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+  /* The page behind an open photo stays still. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-navy);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: var(--text-h2);
+  }
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-navy);
+  }
+  p {
+    max-width: 65ch;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-main {
+  width: min(92%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(0rem, 2vw, 2.5rem);
+  @media (min-width: 1920px) {
+    width: min(92%, 1800px);
+  }
+  @media (min-width: 2560px) {
+    width: min(92%, 2200px);
+  }
+}
+
+/* Full-width header row. Lines up with container-main on phones and tablets;
+   from laptops up the logo and button sit closer to the screen edges. */
+@utility header-main {
+  padding-inline: calc(4% + clamp(0rem, 2vw, 2.5rem));
+  @media (min-width: 1024px) {
+    padding-inline: clamp(1rem, 2vw, 3rem);
+  }
+}
+
+@utility section-y {
+  padding-block: clamp(3rem, 5vw, 6.5rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 2.75rem;
+  padding: 0.6em 1.5em;
+  border-radius: 999px;
+  font-size: var(--text-nav);
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+@utility btn-green {
+  background: var(--color-green);
+  color: #fff;
+  &:hover {
+    background: var(--color-green-deep);
+  }
+}
+
+@utility btn-gold {
+  background: var(--color-gold-light);
+  color: var(--color-navy-deep);
+  &:hover {
+    background: #ffd573;
+  }
+}
+
+@utility btn-outline {
+  border: 2px solid var(--color-gold);
+  background: #fff;
+  color: var(--color-navy);
+  &:hover {
+    background: #fdf6e3;
+  }
+}
+
+/* Buttons that belong together. Always side by side; on phones they share the full width. */
+@utility btn-row {
+  display: flex;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  @media (max-width: 639px) {
+    & > .btn {
+      flex: 1 1 auto;
+      gap: 0.45em;
+      padding-inline: 0.75rem;
+      font-size: clamp(0.8125rem, 4.1vw, 1rem);
+    }
+  }
+  /* Small laptops: the property page has a narrow column here. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    & > .btn {
+      gap: 0.45em;
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Entrance animations when a page opens. The scroll ones are in components/motion.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > *,
+  .rise-late {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero-in > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-in > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-in > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero-in > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .hero-in > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+  .hero-in > .draw {
+    animation-name: draw;
+  }
+  .rise-late {
+    animation-delay: 0.45s;
+  }
+  .settle {
+    animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
