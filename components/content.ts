@@ -22,6 +22,9 @@ export const services: IconItem[] = [
   { icon: "file", title: "Documentation Support", text: "Complete assistance with legal and registration process." },
 ];
 
+/** Section id on the services page: "Property Buying" is /services#property-buying. */
+export const serviceId = (title: string) => title.toLowerCase().replaceAll(" ", "-");
+
 export const reasons: IconItem[] = [
   { icon: "shield", title: "Transparent Dealings" },
   { icon: "layers", title: "Verified Properties" },

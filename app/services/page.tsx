@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArtImage } from "@/components/art-image";
 import { Contact } from "@/components/contact";
-import { services } from "@/components/content";
+import { serviceId, services } from "@/components/content";
 import { categories, whatsappLink } from "@/components/data";
 import { Icon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
@@ -60,7 +60,7 @@ export default function ServicesPage() {
           {services.map((service, i) => {
             const { image, text, points } = details[i];
             return (
-              <article key={service.title} data-reveal="children" className="grid items-center gap-7 lg:grid-cols-2 lg:gap-[5vw]">
+              <article key={service.title} id={serviceId(service.title)} data-reveal="children" className="grid scroll-mt-6 items-center gap-7 lg:grid-cols-2 lg:gap-[5vw]">
                 <div className={`aspect-square overflow-hidden rounded-3xl sm:aspect-[3/2] ${i % 2 ? "lg:order-2" : ""}`}>
                   <ArtImage
                     desktop={image.desktop}

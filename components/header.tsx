@@ -6,22 +6,25 @@ import { Suspense, useState } from "react";
 import { enquireLink, navLinks } from "./data";
 import { Icon } from "./icons";
 import { Logo } from "./logo";
+import { ServicesMenu } from "./services-menu";
 
-type NavLinksProps = { className: string; onNavigate?: () => void };
+type NavLinksProps = { className: string; mobile?: boolean; onNavigate?: () => void };
 
-function NavItems({ className, onNavigate, pathname = "" }: NavLinksProps & { pathname?: string }) {
-  return navLinks.map(({ label, href }) => (
-    <Link
-      key={href}
-      href={href}
-      onClick={onNavigate}
-      // Property detail pages count as part of Properties.
-      aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
-      className={className}
-    >
-      {label}
-    </Link>
-  ));
+function NavItems({ className, mobile, onNavigate, pathname = "" }: NavLinksProps & { pathname?: string }) {
+  return navLinks.map(({ label, href }) => {
+    // Property detail pages count as part of Properties.
+    const current = pathname === href || pathname.startsWith(`${href}/`);
+    if (href === "/services") {
+      return (
+        <ServicesMenu key={href} label={label} current={current} mobile={mobile} onNavigate={onNavigate} className={className} />
+      );
+    }
+    return (
+      <Link key={href} href={href} onClick={onNavigate} aria-current={current ? "page" : undefined} className={className}>
+        {label}
+      </Link>
+    );
+  });
 }
 
 function CurrentNavItems(props: NavLinksProps) {
@@ -50,7 +53,7 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-[clamp(0.85rem,1.9vw-0.55rem,2.75rem)] text-menu lg:flex">
+        <nav aria-label="Main" className="hidden items-center self-stretch gap-[clamp(0.85rem,1.9vw-0.55rem,2.75rem)] text-menu lg:flex">
           <NavLinks className="border-b-2 border-transparent py-2 font-medium whitespace-nowrap text-navy hover:text-green aria-[current]:border-green aria-[current]:text-green" />
         </nav>
 
@@ -86,6 +89,7 @@ export function Header() {
         >
           <div className="container-main flex flex-col">
             <NavLinks
+              mobile
               onNavigate={() => setOpen(false)}
               className="border-b border-gray-100 py-3 font-medium text-navy aria-[current]:font-bold aria-[current]:text-green"
             />
